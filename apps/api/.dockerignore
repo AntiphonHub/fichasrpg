@@ -1,0 +1,14 @@
+# Somente os arquivos usados no build e no runtime entram no contexto.
+**
+!package.json
+!bun.lock
+!tsconfig.json
+!src/
+!src/**
+
+**/*.test.ts
+**/*.spec.ts
+**/__tests__/
+**/.env*
+**/*.pem
+**/*.key
