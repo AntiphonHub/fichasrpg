@@ -2,7 +2,6 @@ import { LoaderCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { AuthErrorMessage } from "../components/auth-actions";
 import { AuthLayout } from "../components/auth-layout";
-import type { Profile } from "../types/auth";
 
 export function SessionLoadingScreen() {
 	return (
@@ -40,38 +39,6 @@ export function SessionErrorScreen({
 					Sair da conta
 				</Button>
 			</div>
-		</AuthLayout>
-	);
-}
-
-export function SessionScreen({
-	profile,
-	onSignOut,
-	signingOut,
-	error,
-}: {
-	profile: Profile;
-	onSignOut: () => void;
-	signingOut: boolean;
-	error: unknown;
-}) {
-	return (
-		<AuthLayout
-			title={`Olá, ${profile.displayName}!`}
-			description={`@${profile.username}`}
-		>
-			<p className="mb-5 text-sm text-muted-foreground">
-				Você está na sua conta.
-			</p>
-			<AuthErrorMessage error={error} />
-			<Button
-				variant="outline"
-				className="mt-3 w-full"
-				disabled={signingOut}
-				onClick={onSignOut}
-			>
-				Sair da conta
-			</Button>
 		</AuthLayout>
 	);
 }

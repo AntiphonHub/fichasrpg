@@ -1,15 +1,21 @@
-import { createFileRoute, Navigate } from "@tanstack/react-router";
+import {
+	createFileRoute,
+	Navigate,
+	Outlet,
+	useLocation,
+} from "@tanstack/react-router";
+import { AppShell } from "@/features/app-shell/components/app-shell";
+import { sidebarItems } from "@/features/app-shell/sidebar-items";
 import { useSignOut } from "@/features/auth/hooks/use-auth-actions";
 import { useAuthSession } from "@/features/auth/hooks/use-auth-session";
 import {
 	SessionErrorScreen,
 	SessionLoadingScreen,
-	SessionScreen,
 } from "@/features/auth/screens/session-screen";
+export const Route = createFileRoute("/_app")({ component: AuthenticatedApp });
 
-export const Route = createFileRoute("/")({ component: Home });
-
-function Home() {
+function AuthenticatedApp() {
+	const pathname = useLocation({ select: (location) => location.pathname });
 	const { user, ready, session } = useAuthSession();
 	const logout = useSignOut();
 	if (!ready) return <SessionLoadingScreen />;
@@ -28,12 +34,20 @@ function Home() {
 		);
 	if (session.data.onboardingRequired || !session.data.profile)
 		return <Navigate to="/onboarding" replace />;
+	const currentPath = pathname.replace(/\/$/, "") || "/";
+	const currentItem = sidebarItems.find((item) => item.to === currentPath);
 	return (
-		<SessionScreen
-			profile={session.data.profile}
-			signingOut={logout.isPending}
-			error={logout.error}
-			onSignOut={() => logout.mutate()}
-		/>
+		<AppShell
+			title={currentItem?.label ?? "Início"}
+			account={{
+				profile: session.data.profile,
+				photoUrl: user.photoURL,
+				onSignOut: () => logout.mutate(),
+				signingOut: logout.isPending,
+				signOutError: logout.error,
+			}}
+		>
+			<Outlet />
+		</AppShell>
 	);
 }
