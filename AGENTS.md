@@ -68,3 +68,5 @@ apps/api/src/
 - Respeite o escopo atual ao implementar funcionalidades. Formatos de mapas e detalhes do multiplayer ainda exigem decisões específicas.
 - Preserve os arquivos gerados pelo TanStack Router conforme a configuração do projeto.
 - Consulte as instruções locais de cada workspace antes de alterá-lo.
+
+@RTK.md
