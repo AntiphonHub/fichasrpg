@@ -13,7 +13,7 @@ export function AuthLayout({
 }) {
 	const reduceMotion = useReducedMotion();
 	return (
-		<div className="grid min-h-svh bg-background lg:grid-cols-2">
+		<div className="app-safe-area grid min-h-svh bg-background lg:grid-cols-2">
 			<a
 				href="#auth-content"
 				className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-md focus:bg-background focus:p-3 focus:ring-2 focus:ring-ring"

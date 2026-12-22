@@ -9,18 +9,7 @@ import {
 } from "@/components/animate-ui/components/radix/tooltip";
 import type { ChessPawnIconHandle } from "@/components/ui/chess-pawn";
 import { cn } from "@/lib/utils";
-import { type SidebarItem, sidebarItems } from "../sidebar-items";
-
-const statusLabels = {
-	soon: {
-		label: "Em breve",
-		className: "bg-sidebar-soon-background text-sidebar-soon",
-	},
-	beta: {
-		label: "Beta",
-		className: "bg-sidebar-beta-background text-sidebar-beta",
-	},
-};
+import { type SidebarItem, sidebarItemStatuses } from "../sidebar-items";
 
 function SidebarLink({
 	item,
@@ -42,7 +31,8 @@ function SidebarLink({
 					onPointerLeave: () => iconRef.current?.stopAnimation(),
 				}
 			: undefined;
-	const status = item.type === "release" ? undefined : statusLabels[item.type];
+	const status =
+		item.type === "release" ? undefined : sidebarItemStatuses[item.type];
 	const label = status ? `${item.label} · ${status.label}` : item.label;
 	const className = cn(
 		"flex h-11 w-full items-center gap-2 overflow-hidden whitespace-nowrap rounded-xl px-3 text-left text-sm font-medium outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring [&_svg]:size-5 [&_svg]:shrink-0",
@@ -87,8 +77,8 @@ function SidebarLink({
 			</button>
 		) : (
 			<Link
-				to={item.to}
-				activeOptions={{ exact: item.to === "/", includeSearch: false }}
+				{...item.link}
+				activeOptions={{ exact: true, includeSearch: false }}
 				aria-label={label}
 				className={className}
 				{...iconHover}
@@ -124,15 +114,17 @@ function SidebarLink({
 export function SidebarNavigation({
 	id,
 	expanded,
+	items,
 }: {
 	id: string;
 	expanded: boolean;
+	items: readonly SidebarItem[];
 }) {
 	const reduceMotion = useReducedMotion();
 	return (
 		<nav id={id} aria-label="Navegação principal" className="mt-3 w-full">
 			<ul className="space-y-1">
-				{sidebarItems.map((item) => (
+				{items.map((item) => (
 					<li key={item.label}>
 						<SidebarLink
 							item={item}

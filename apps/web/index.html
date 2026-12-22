@@ -3,20 +3,28 @@
 <html lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="description" content="Acesse ou crie sua conta no Fichas RPG." />
     <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#efeeec" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="referrer" content="strict-origin" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="/app-icon-192.png" />
     <title>Fichas RPG</title>
     <script>
+      let savedTheme;
       try {
-        const theme = localStorage.getItem("fichasrpg-theme");
-        if (theme === "light" || theme === "dark") {
-          document.documentElement.dataset.theme = theme;
-        }
+        savedTheme = localStorage.getItem("fichasrpg-theme");
       } catch {
         // Use the system theme when local storage is unavailable.
       }
+      if (savedTheme === "light" || savedTheme === "dark") {
+        document.documentElement.dataset.theme = savedTheme;
+      }
+      const prefersDark = matchMedia("(prefers-color-scheme: dark)").matches;
+      const isDark = savedTheme === "dark" || (savedTheme !== "light" && prefersDark);
+      document.querySelector('meta[name="theme-color"]').content = isDark ? "#141312" : "#efeeec";
     </script>
   </head>
   <body>

@@ -25,20 +25,20 @@
 
 :root {
   color-scheme: light dark;
-  --background: light-dark(#fafafa, #303030);
-  --app-background: light-dark(#efeeec, #242322);
-  --app-surface: light-dark(#faf9f7, #302f2d);
+  --background: light-dark(#fafafa, #211f1d);
+  --app-background: light-dark(#efeeec, #141312);
+  --app-surface: light-dark(#faf9f7, #1c1a18);
   --foreground: light-dark(#303030, #e3e3e3);
   --muted-foreground: light-dark(#626262, #b7b7b7);
-  --border: light-dark(#dedede, #4a4a4a);
-  --input: light-dark(#888888, #828282);
-  --field: light-dark(#f3f3f3, #383838);
+  --border: light-dark(#dedede, #37332f);
+  --input: light-dark(#888888, #79716a);
+  --field: light-dark(#f3f3f3, #292624);
   --primary: light-dark(#545454, #c7c7c7);
   --primary-foreground: light-dark(#fafafa, #303030);
-  --accent: light-dark(#e9e9e9, #454545);
+  --accent: light-dark(#e9e9e9, #322e2a);
   --destructive: light-dark(#b42318, #ff9b91);
   --ring: light-dark(#666666, #b0b0b0);
-  --art-placeholder: light-dark(#c9c9c9, #595959);
+  --art-placeholder: light-dark(#c9c9c9, #2b2825);
 }
 
 :root[data-theme="light"] {
@@ -58,6 +58,44 @@ body {
 }
 
 button, input, select { font: inherit; }
+
+@layer components {
+  .app-safe-area {
+    padding: env(safe-area-inset-top) env(safe-area-inset-right)
+      env(safe-area-inset-bottom) env(safe-area-inset-left);
+  }
+
+  .app-header-popover {
+    position: fixed;
+    inset: auto;
+    top: calc(4rem + env(safe-area-inset-top));
+    width: 16rem;
+    max-width: calc(100% - 2rem - env(safe-area-inset-left) - env(safe-area-inset-right));
+    max-height: calc(100dvh - 5rem - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+    margin: 0;
+    overflow-y: auto;
+  }
+
+  .app-account-popover {
+    left: calc(1rem + env(safe-area-inset-left));
+  }
+
+  .app-bottom-navigation {
+    right: calc(0.75rem + env(safe-area-inset-right));
+    bottom: calc(0.75rem + env(safe-area-inset-bottom));
+    left: calc(0.75rem + env(safe-area-inset-left));
+  }
+
+  .app-notifications-popover {
+    right: calc(1rem + env(safe-area-inset-right));
+    width: 23rem;
+
+    @media (width >= 64rem) {
+      top: 5rem;
+      right: 1.5rem;
+    }
+  }
+}
 
 .app-sidebar {
   --sidebar-curve-size: 32px;

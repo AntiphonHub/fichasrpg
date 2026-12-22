@@ -80,6 +80,13 @@ export class AuthService {
     };
   }
 
+  async requireAccount(request: Request) {
+    const identity = await this.authenticate(request.headers.get("authorization"));
+    const { profile } = await this.getSession(identity);
+    if (!profile) throw new AuthError(403, "ONBOARDING_REQUIRED", "Conclua seu cadastro para continuar.");
+    return { uid: identity.uid, birthDate: profile.birthDate, username: profile.username };
+  }
+
   async completeOnboarding(identity: Identity, input: OnboardingInput) {
     const userRef = this.firestore.collection("users").doc(identity.uid);
     const usernameRef = this.firestore.collection("usernames").doc(input.username);

@@ -17,6 +17,12 @@ import { Route as RecuperarSenhaRouteImport } from './routes/recuperar-senha'
 import { Route as RedefinirSenhaRouteImport } from './routes/redefinir-senha'
 import { Route as AppIndexRouteImport } from './routes/_app.index'
 import { Route as AppMesasRouteImport } from './routes/_app.mesas'
+import { Route as AppMesasMesaIdRouteImport } from './routes/_app.mesas_.$mesaId'
+import { Route as AppMesasMesaIdIndexRouteImport } from './routes/_app.mesas_.$mesaId.index'
+import { Route as AppMesasMesaIdDesafiosRouteImport } from './routes/_app.mesas_.$mesaId.desafios'
+import { Route as AppMesasMesaIdFichaRouteImport } from './routes/_app.mesas_.$mesaId.ficha'
+import { Route as AppMesasMesaIdItensRouteImport } from './routes/_app.mesas_.$mesaId.itens'
+import { Route as AppMesasMesaIdPainelRouteImport } from './routes/_app.mesas_.$mesaId.painel'
 
 const AppRoute = AppRouteImport.update({
   id: '/_app',
@@ -57,6 +63,36 @@ const AppMesasRoute = AppMesasRouteImport.update({
   path: '/mesas',
   getParentRoute: () => AppRoute,
 } as any)
+const AppMesasMesaIdRoute = AppMesasMesaIdRouteImport.update({
+  id: '/mesas_/$mesaId',
+  path: '/mesas/$mesaId',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppMesasMesaIdIndexRoute = AppMesasMesaIdIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AppMesasMesaIdRoute,
+} as any)
+const AppMesasMesaIdDesafiosRoute = AppMesasMesaIdDesafiosRouteImport.update({
+  id: '/desafios',
+  path: '/desafios',
+  getParentRoute: () => AppMesasMesaIdRoute,
+} as any)
+const AppMesasMesaIdFichaRoute = AppMesasMesaIdFichaRouteImport.update({
+  id: '/ficha',
+  path: '/ficha',
+  getParentRoute: () => AppMesasMesaIdRoute,
+} as any)
+const AppMesasMesaIdItensRoute = AppMesasMesaIdItensRouteImport.update({
+  id: '/itens',
+  path: '/itens',
+  getParentRoute: () => AppMesasMesaIdRoute,
+} as any)
+const AppMesasMesaIdPainelRoute = AppMesasMesaIdPainelRouteImport.update({
+  id: '/painel',
+  path: '/painel',
+  getParentRoute: () => AppMesasMesaIdRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof AppIndexRoute
@@ -66,6 +102,12 @@ export interface FileRoutesByFullPath {
   '/recuperar-senha': typeof RecuperarSenhaRoute
   '/redefinir-senha': typeof RedefinirSenhaRoute
   '/mesas': typeof AppMesasRoute
+  '/mesas/$mesaId': typeof AppMesasMesaIdRouteWithChildren
+  '/mesas/$mesaId/desafios': typeof AppMesasMesaIdDesafiosRoute
+  '/mesas/$mesaId/ficha': typeof AppMesasMesaIdFichaRoute
+  '/mesas/$mesaId/itens': typeof AppMesasMesaIdItensRoute
+  '/mesas/$mesaId/painel': typeof AppMesasMesaIdPainelRoute
+  '/mesas/$mesaId/': typeof AppMesasMesaIdIndexRoute
 }
 export interface FileRoutesByTo {
   '/cadastro': typeof CadastroRoute
@@ -75,6 +117,11 @@ export interface FileRoutesByTo {
   '/redefinir-senha': typeof RedefinirSenhaRoute
   '/mesas': typeof AppMesasRoute
   '/': typeof AppIndexRoute
+  '/mesas/$mesaId/desafios': typeof AppMesasMesaIdDesafiosRoute
+  '/mesas/$mesaId/ficha': typeof AppMesasMesaIdFichaRoute
+  '/mesas/$mesaId/itens': typeof AppMesasMesaIdItensRoute
+  '/mesas/$mesaId/painel': typeof AppMesasMesaIdPainelRoute
+  '/mesas/$mesaId': typeof AppMesasMesaIdIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -86,6 +133,12 @@ export interface FileRoutesById {
   '/redefinir-senha': typeof RedefinirSenhaRoute
   '/_app/mesas': typeof AppMesasRoute
   '/_app/': typeof AppIndexRoute
+  '/_app/mesas_/$mesaId': typeof AppMesasMesaIdRouteWithChildren
+  '/_app/mesas_/$mesaId/desafios': typeof AppMesasMesaIdDesafiosRoute
+  '/_app/mesas_/$mesaId/ficha': typeof AppMesasMesaIdFichaRoute
+  '/_app/mesas_/$mesaId/itens': typeof AppMesasMesaIdItensRoute
+  '/_app/mesas_/$mesaId/painel': typeof AppMesasMesaIdPainelRoute
+  '/_app/mesas_/$mesaId/': typeof AppMesasMesaIdIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -97,6 +150,12 @@ export interface FileRouteTypes {
     | '/recuperar-senha'
     | '/redefinir-senha'
     | '/mesas'
+    | '/mesas/$mesaId'
+    | '/mesas/$mesaId/desafios'
+    | '/mesas/$mesaId/ficha'
+    | '/mesas/$mesaId/itens'
+    | '/mesas/$mesaId/painel'
+    | '/mesas/$mesaId/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/cadastro'
@@ -106,6 +165,11 @@ export interface FileRouteTypes {
     | '/redefinir-senha'
     | '/mesas'
     | '/'
+    | '/mesas/$mesaId/desafios'
+    | '/mesas/$mesaId/ficha'
+    | '/mesas/$mesaId/itens'
+    | '/mesas/$mesaId/painel'
+    | '/mesas/$mesaId'
   id:
     | '__root__'
     | '/_app'
@@ -116,6 +180,12 @@ export interface FileRouteTypes {
     | '/redefinir-senha'
     | '/_app/mesas'
     | '/_app/'
+    | '/_app/mesas_/$mesaId'
+    | '/_app/mesas_/$mesaId/desafios'
+    | '/_app/mesas_/$mesaId/ficha'
+    | '/_app/mesas_/$mesaId/itens'
+    | '/_app/mesas_/$mesaId/painel'
+    | '/_app/mesas_/$mesaId/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -185,17 +255,81 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppMesasRouteImport
       parentRoute: typeof AppRoute
     }
+    '/_app/mesas_/$mesaId': {
+      id: '/_app/mesas_/$mesaId'
+      path: '/mesas/$mesaId'
+      fullPath: '/mesas/$mesaId'
+      preLoaderRoute: typeof AppMesasMesaIdRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/mesas_/$mesaId/': {
+      id: '/_app/mesas_/$mesaId/'
+      path: '/'
+      fullPath: '/mesas/$mesaId/'
+      preLoaderRoute: typeof AppMesasMesaIdIndexRouteImport
+      parentRoute: typeof AppMesasMesaIdRoute
+    }
+    '/_app/mesas_/$mesaId/desafios': {
+      id: '/_app/mesas_/$mesaId/desafios'
+      path: '/desafios'
+      fullPath: '/mesas/$mesaId/desafios'
+      preLoaderRoute: typeof AppMesasMesaIdDesafiosRouteImport
+      parentRoute: typeof AppMesasMesaIdRoute
+    }
+    '/_app/mesas_/$mesaId/ficha': {
+      id: '/_app/mesas_/$mesaId/ficha'
+      path: '/ficha'
+      fullPath: '/mesas/$mesaId/ficha'
+      preLoaderRoute: typeof AppMesasMesaIdFichaRouteImport
+      parentRoute: typeof AppMesasMesaIdRoute
+    }
+    '/_app/mesas_/$mesaId/itens': {
+      id: '/_app/mesas_/$mesaId/itens'
+      path: '/itens'
+      fullPath: '/mesas/$mesaId/itens'
+      preLoaderRoute: typeof AppMesasMesaIdItensRouteImport
+      parentRoute: typeof AppMesasMesaIdRoute
+    }
+    '/_app/mesas_/$mesaId/painel': {
+      id: '/_app/mesas_/$mesaId/painel'
+      path: '/painel'
+      fullPath: '/mesas/$mesaId/painel'
+      preLoaderRoute: typeof AppMesasMesaIdPainelRouteImport
+      parentRoute: typeof AppMesasMesaIdRoute
+    }
   }
 }
+
+interface AppMesasMesaIdRouteChildren {
+  AppMesasMesaIdDesafiosRoute: typeof AppMesasMesaIdDesafiosRoute
+  AppMesasMesaIdFichaRoute: typeof AppMesasMesaIdFichaRoute
+  AppMesasMesaIdItensRoute: typeof AppMesasMesaIdItensRoute
+  AppMesasMesaIdPainelRoute: typeof AppMesasMesaIdPainelRoute
+  AppMesasMesaIdIndexRoute: typeof AppMesasMesaIdIndexRoute
+}
+
+const AppMesasMesaIdRouteChildren: AppMesasMesaIdRouteChildren = {
+  AppMesasMesaIdDesafiosRoute: AppMesasMesaIdDesafiosRoute,
+  AppMesasMesaIdFichaRoute: AppMesasMesaIdFichaRoute,
+  AppMesasMesaIdItensRoute: AppMesasMesaIdItensRoute,
+  AppMesasMesaIdPainelRoute: AppMesasMesaIdPainelRoute,
+  AppMesasMesaIdIndexRoute: AppMesasMesaIdIndexRoute,
+}
+
+const AppMesasMesaIdRouteWithChildren = AppMesasMesaIdRoute._addFileChildren(
+  AppMesasMesaIdRouteChildren,
+)
 
 interface AppRouteChildren {
   AppMesasRoute: typeof AppMesasRoute
   AppIndexRoute: typeof AppIndexRoute
+  AppMesasMesaIdRoute: typeof AppMesasMesaIdRouteWithChildren
 }
 
 const AppRouteChildren: AppRouteChildren = {
   AppMesasRoute: AppMesasRoute,
   AppIndexRoute: AppIndexRoute,
+  AppMesasMesaIdRoute: AppMesasMesaIdRouteWithChildren,
 }
 
 const AppRouteWithChildren = AppRoute._addFileChildren(AppRouteChildren)
